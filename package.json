@@ -1,0 +1,11 @@
+{
+    "name": "Biometria_web",
+    "version": "1.0.0",
+    "main": "server/index.js",
+    "scripts": {
+        "start": "node server/server.js"
+    },
+    "dependencies": {
+        "express": "^4.21.0"
+    }
+}
