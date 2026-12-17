@@ -4,44 +4,52 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Biometria Henry</title>
+    <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/toast.css">
 </head>
 <body>
     <h1>Biometrias Henry</h1>
-    <div>
-        <h2>Acessar</h2>
-        <form action="/pagina-biometria" method="post" id="formAcesso">
+    <section class="secao">
+        <div class="container-formularios">
             <div>
-                <label for="user">Usuário: </label>
-                <input type="text" name="user" id="user">
+                <h2>Acessar</h2>
+                <form action="/pagina-biometria" method="post" id="formAcesso">
+                    <div>
+                        <label for="user">Usuário: </label>
+                        <input type="text" name="user" id="user">
+                    </div>
+                    <div>
+                        <label for="senha">Senha: </label>
+                        <input type="password" name="senha" id="senha">
+                    </div>
+                    <div>
+                        <label for="biometria">Sala: </label>
+                        <select name="biometria" id="biometria">
+                            <option value="">Carregando...</option>
+                        </select>
+                    </div>
+                    <button type="submit">Acessar</button>
+                </form>
             </div>
             <div>
-                <label for="senha">Senha: </label>
-                <input type="password" name="senha" id="senha">
+                <h2>Adicionar Ponto</h2>
+                <form action="/add-ponto" method="post" id="formAdicionar">
+                    <div>
+                        <label for="nome">Nome: </label>
+                        <input type="text" name="nome" id="nome">
+                    </div>
+                    <div>
+                        <label for="ip">IP: </label>
+                        <input type="text" name="ip" id="ip">
+                    </div>
+                    <button type="submit">Adicionar</button>
+                </form>
             </div>
-            <div>
-                <label for="biometria">Sala: </label>
-                <select name="biometria" id="biometria">
-                    <option value="">Carregando...</option>
-                </select>
-            </div>
-            <button type="submit">Acessar</button>
-        </form>
-    </div>
-    <div>
-        <h2>Adicionar Ponto</h2>
-        <form action="/add-ponto" method="post" id="formAdicionar">
-            <div>
-                <label for="nome">Nome: </label>
-                <input type="text" name="nome" id="nome">
-            </div>
-            <div>
-                <label for="ip">IP: </label>
-                <input type="text" name="ip" id="ip">
-            </div>
-            <button type="submit">Adicionar</button>
-        </form>
-    </div>
+        </div>
+        <ul class="container-formularios" id="container-pontos">
+            
+        </ul>
+    </section>
 
     <div id="toast-container"></div>
     <script src="/js/home.js"></script>

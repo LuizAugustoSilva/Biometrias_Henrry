@@ -1,5 +1,6 @@
 
 const dropdown = document.getElementById('biometria');
+const listaPontos = document.getElementById('container-pontos');
 
 // Sistema de Toast
 function mostrarToast(mensagem, tipo = 'info', duracao = 4000) {
@@ -21,7 +22,7 @@ function mostrarToast(mensagem, tipo = 'info', duracao = 4000) {
 }
 
 // Carregar dropdown
-async function carregarDropdown() {
+async function carregar() {
     try {
         const resposta = await fetch('/api/dados');
 
@@ -35,9 +36,12 @@ async function carregarDropdown() {
 
         for (const item of itens) {
             const option = document.createElement('option');
+            const ponto = document.createElement('li');
             option.value = item.id;
             option.textContent = item.nome;
+            ponto.textContent = item.nome + " - " + item.ip;
             dropdown.appendChild(option);
+            listaPontos.appendChild(ponto);
         }
 
     } catch (erro) {
@@ -49,7 +53,7 @@ async function carregarDropdown() {
     }
 }
 
-carregarDropdown();
+carregar();
 
 // Alteração do dropdown
 dropdown.addEventListener('change', (evento) => {
@@ -146,7 +150,7 @@ formAdicionar.addEventListener('submit', async (evento) => {
         formAdicionar.reset();
 
         // Atualiza o dropdown
-        carregarDropdown();
+        carregar();
 
     } catch (erro) {
         mostrarToast(erro.message, 'error');
